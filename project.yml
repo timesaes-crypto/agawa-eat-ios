@@ -65,8 +65,6 @@ targets:
         product: GoogleSignInSwift
       - package: Stripe
         product: StripePaymentSheet
-      - package: Stripe
-        product: StripeCore
 
 schemes:
   AgawaEat:
