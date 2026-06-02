@@ -1,0 +1,7 @@
+# Garantit des fins de ligne LF pour les scripts exécutés sur le runner macOS.
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.swift text
+*.png  binary
+*.jpeg binary
+*.jpg  binary
