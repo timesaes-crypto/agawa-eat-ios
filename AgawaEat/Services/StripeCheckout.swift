@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import StripePaymentSheet
 
 // Présente le PaymentSheet Stripe (carte / Apple Pay / Google Pay équivalent).

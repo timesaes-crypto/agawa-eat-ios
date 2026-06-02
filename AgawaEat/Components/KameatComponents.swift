@@ -37,8 +37,8 @@ struct RemoteImage: View {
 struct KameatButton: View {
     let title: String
     var isLoading = false
-    var enabled = true
     var systemIcon: String? = nil
+    var enabled = true
     let action: () -> Void
 
     var body: some View {
