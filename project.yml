@@ -21,13 +21,13 @@ settings:
 packages:
   Firebase:
     url: https://github.com/firebase/firebase-ios-sdk
-    minVersion: "11.0.0"
+    from: "11.0.0"
   GoogleSignIn:
     url: https://github.com/google/GoogleSignIn-iOS
-    minVersion: "8.0.0"
+    from: "7.1.0"
   Stripe:
     url: https://github.com/stripe/stripe-ios
-    minVersion: "24.0.0"
+    from: "24.0.0"
 
 targets:
   AgawaEat:
