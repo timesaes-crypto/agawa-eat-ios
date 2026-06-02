@@ -1,0 +1,49 @@
+name: iOS Build (AGAWA EAT)
+
+# Workflow autonome : à utiliser quand le dossier "iphone/" est lui-même la
+# racine du dépôt GitHub. Un Mac cloud (gratuit) compile l'app à chaque push.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build (iOS Simulator)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 15
+        run: sudo xcode-select -switch /Applications/Xcode_15.4.app
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      # Le vrai GoogleService-Info.plist est secret (gitignoré). Pour compiler
+      # (sans exécuter), on fournit le modèle afin que la ressource existe.
+      - name: Provide placeholder GoogleService-Info.plist
+        run: |
+          if [ ! -f AgawaEat/Resources/GoogleService-Info.plist ]; then
+            cp AgawaEat/Resources/GoogleService-Info.SAMPLE.plist AgawaEat/Resources/GoogleService-Info.plist
+          fi
+
+      - name: Resolve Swift Package dependencies
+        run: xcodebuild -resolvePackageDependencies -project AgawaEat.xcodeproj -scheme AgawaEat
+
+      - name: Build for iOS Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project AgawaEat.xcodeproj \
+            -scheme AgawaEat \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO

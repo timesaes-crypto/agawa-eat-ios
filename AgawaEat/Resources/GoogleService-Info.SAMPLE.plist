@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ════════════════════════════════════════════════════════════════════════════
+  TEMPLATE — NE PAS UTILISER TEL QUEL
+  ════════════════════════════════════════════════════════════════════════════
+  Ce fichier est un MODÈLE. Le vrai GoogleService-Info.plist doit être téléchargé
+  depuis la console Firebase APRÈS avoir enregistré une app iOS dans le projet
+  "kameat-food" (Bundle ID : com.kameatfood.app).
+
+  Étapes :
+    1. https://console.firebase.google.com/  → projet "kameat-food"
+    2. ⚙️ Paramètres du projet → Vos applications → Ajouter une app → iOS
+    3. Bundle ID : com.kameatfood.app   (App nickname : AGAWA EAT iOS)
+    4. Télécharger GoogleService-Info.plist
+    5. Le placer ici : AgawaEat/Resources/GoogleService-Info.plist (sans .SAMPLE)
+    6. Copier la valeur REVERSED_CLIENT_ID dans Info.plist (URL scheme Google Sign-In)
+
+  Les valeurs ci-dessous proviennent du google-services.json Android existant
+  (projet kameat-food) — seules PROJECT_ID / STORAGE_BUCKET / GCM_SENDER_ID /
+  DATABASE_URL sont communes à la plateforme iOS ; GOOGLE_APP_ID, API_KEY,
+  CLIENT_ID et BUNDLE_ID doivent venir du plist iOS officiel.
+  ════════════════════════════════════════════════════════════════════════════
+-->
+<plist version="1.0">
+<dict>
+    <key>PROJECT_ID</key>
+    <string>kameat-food</string>
+    <key>GCM_SENDER_ID</key>
+    <string>508939381135</string>
+    <key>STORAGE_BUCKET</key>
+    <string>kameat-food.firebasestorage.app</string>
+    <key>DATABASE_URL</key>
+    <string>https://kameat-food-default-rtdb.europe-west1.firebasedatabase.app</string>
+    <key>BUNDLE_ID</key>
+    <string>com.kameatfood.app</string>
+
+    <!-- ⬇️ À REMPLACER par les valeurs du plist iOS téléchargé -->
+    <key>GOOGLE_APP_ID</key>
+    <string>1:508939381135:ios:REPLACE_ME</string>
+    <key>API_KEY</key>
+    <string>REPLACE_WITH_IOS_API_KEY</string>
+    <key>CLIENT_ID</key>
+    <string>508939381135-REPLACE_ME.apps.googleusercontent.com</string>
+    <key>REVERSED_CLIENT_ID</key>
+    <string>com.googleusercontent.apps.508939381135-REPLACE_ME</string>
+
+    <key>IS_ADS_ENABLED</key>
+    <false/>
+    <key>IS_ANALYTICS_ENABLED</key>
+    <true/>
+    <key>IS_APPINVITE_ENABLED</key>
+    <true/>
+    <key>IS_GCM_ENABLED</key>
+    <true/>
+    <key>IS_SIGNIN_ENABLED</key>
+    <true/>
+    <key>PLIST_VERSION</key>
+    <string>1</string>
+</dict>
+</plist>

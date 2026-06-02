@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>fr</string>
+    <key>CFBundleDisplayName</key>
+    <string>AGAWA EAT</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBackground</string>
+        <key>UIImageName</key>
+        <string>AgawaLogo</string>
+        <key>UIImageRespectsSafeAreaInsets</key>
+        <true/>
+    </dict>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
+
+    <!-- ── Permissions (NSUsageDescription) ──────────────────────────────── -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>AGAWA EAT utilise votre position pour vous montrer les restaurants afro proches et livrer vos commandes.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Le suivi de livraison en temps réel nécessite votre position, même en arrière-plan, pour les livreurs.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Prenez des photos de vos plats, de votre restaurant ou de votre pièce d'identité pour la vérification.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Importez des photos de vos plats, de votre restaurant ou de votre pièce d'identité.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Le micro est utilisé pour les lives restaurant et les vidéos de plats.</string>
+
+    <!-- ── Background modes (FCM + suivi livreur) ────────────────────────── -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>remote-notification</string>
+        <string>location</string>
+        <string>fetch</string>
+    </array>
+
+    <!-- ── URL Schemes ───────────────────────────────────────────────────── -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.kameatfood.app.deeplink</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>kameatfood</string>
+            </array>
+        </dict>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>com.kameatfood.app.googlesignin</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <!-- ⚠️ Remplacez par le REVERSED_CLIENT_ID de votre GoogleService-Info.plist -->
+                <string>com.googleusercontent.apps.REPLACE_WITH_REVERSED_CLIENT_ID</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Google Maps n'est pas utilisé : on utilise MapKit (natif iOS). -->
+</dict>
+</plist>

@@ -1,0 +1,22 @@
+# Xcode / Swift
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+.swiftpm/
+Packages/
+*.moved-aside
+
+# XcodeGen генерирует .xcodeproj — on le régénère, on ne le versionne pas
+AgawaEat.xcodeproj/
+
+# Firebase (secret — ne pas versionner le vrai plist)
+AgawaEat/Resources/GoogleService-Info.plist
+
+# macOS
+.DS_Store
+
+# CocoaPods (si jamais utilisé)
+Pods/

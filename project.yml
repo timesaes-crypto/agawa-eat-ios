@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AGAWA EAT — iOS (SwiftUI) — XcodeGen project spec
+#  Génère AgawaEat.xcodeproj :  $ brew install xcodegen && xcodegen generate
+# ─────────────────────────────────────────────────────────────────────────────
+name: AgawaEat
+options:
+  bundleIdPrefix: com.kameatfood
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_LANGUAGE: fr
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    minVersion: "11.0.0"
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    minVersion: "8.0.0"
+  Stripe:
+    url: https://github.com/stripe/stripe-ios
+    minVersion: "24.0.0"
+
+targets:
+  AgawaEat:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: AgawaEat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kameatfood.app
+        PRODUCT_NAME: AGAWA EAT
+        INFOPLIST_FILE: AgawaEat/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"          # iPhone
+        SWIFT_OBJC_BRIDGING_HEADER: ""
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseFunctions
+      - package: Firebase
+        product: FirebaseMessaging
+      - package: Firebase
+        product: FirebaseStorage
+      - package: Firebase
+        product: FirebaseAnalytics
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: GoogleSignIn
+        product: GoogleSignInSwift
+      - package: Stripe
+        product: StripePaymentSheet
+      - package: Stripe
+        product: StripeCore
+
+schemes:
+  AgawaEat:
+    build:
+      targets:
+        AgawaEat: all
+    run:
+      config: Debug
+    archive:
+      config: Release
