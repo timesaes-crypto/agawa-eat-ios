@@ -50,4 +50,13 @@ jobs:
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO \
+            2>&1 | tee build.log
+
+      # Si le build échoue, affiche UNIQUEMENT les erreurs (en bas du log, non tronqué).
+      - name: Résumé des erreurs
+        if: failure()
+        run: |
+          echo "==================== ERREURS DE COMPILATION ===================="
+          grep -E "error:" build.log | sort -u || echo "(aucune ligne 'error:' — voir le log brut)"
+          echo "================================================================"
